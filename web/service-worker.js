@@ -1,4 +1,5 @@
-const CACHE_NAME = "primgo-v0.2.0";
+// "make web" replaces @BUILD@ with a checksum of the cached files, so every changed build gets its own cache.
+const CACHE_NAME = "primgo-@BUILD@";
 const CACHED_FILES = [
     "/primgo/wasm_exec.js",
     "/primgo/icon512.png",

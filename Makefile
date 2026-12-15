@@ -20,6 +20,8 @@ web:
 	cp $(shell go env GOROOT)/misc/wasm/wasm_exec.js ${WEB_DIR}
 	cp -r web/. ${WEB_DIR}
 	cp ui/assets/icon512.png ${WEB_DIR}
+	sum=$$(cd ${WEB_DIR} && cat primgo.wasm wasm_exec.js emulator.html favicon.png icon512.png | cksum | cut -d ' ' -f 1) && \
+	sed "s/primgo-@BUILD@/primgo-$$sum/" web/service-worker.js > ${WEB_DIR}/service-worker.js
 
 serve:
 	go run github.com/hajimehoshi/wasmserve@latest -http :8082 .
